@@ -1,0 +1,49 @@
+### Danh sách tất cả project
+GET http://localhost:8080/api/projects
+
+### Lọc theo status
+GET http://localhost:8080/api/projects?status=ACTIVE
+
+### Tìm theo keyword (khớp tên hoặc mô tả)
+GET http://localhost:8080/api/projects?keyword=portal
+
+### Lấy 1 project theo id
+GET http://localhost:8080/api/projects/1
+
+### Tạo mới project
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Skill Inventory",
+  "description": "Module quản lý kỹ năng theo SFIA + ESCO",
+  "status": "PLANNING",
+  "owner": "nam",
+  "startDate": "2026-08-01",
+  "dueDate": "2026-11-30"
+}
+
+### Cập nhật project id=1
+PUT http://localhost:8080/api/projects/1
+Content-Type: application/json
+
+{
+  "name": "B2B Customer Portal v2",
+  "description": "Bổ sung tính năng self-service",
+  "status": "ACTIVE",
+  "owner": "nam",
+  "startDate": "2026-03-01",
+  "dueDate": "2026-12-31"
+}
+
+### Xóa project id=5
+DELETE http://localhost:8080/api/projects/5
+
+### Ví dụ lỗi validation (name quá ngắn) -> 400 kèm fieldErrors
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "ab",
+  "owner": ""
+}

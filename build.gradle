@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'vn.ctel.kids'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // --- Web layer (Controller, REST) ---
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // --- Bean Validation (@Valid, @NotBlank, ...) ---
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // --- MyBatis: SQL Mapper (KHÔNG phải full ORM như JPA) ---
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
+
+    // --- PostgreSQL driver (chỉ cần lúc runtime) ---
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // --- Flyway: version hóa schema (migration) ---
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+
+    // --- Testing ---
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

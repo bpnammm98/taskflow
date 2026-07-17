@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Backend · CTEL Kids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sans:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --paper:#EEF1F6;
+    --surface:#FFFFFF;
+    --ink:#141C2B;
+    --ink-soft:#4A566B;
+    --ink-faint:#818C9F;
+    --line:#DCE2EC;
+    --line-soft:#E9EDF3;
+
+    --spring:#5B4BDB;   --spring-ink:#372AA6; --spring-bg:#ECEAFB;
+    --mybatis:#0E8C77;  --mybatis-ink:#0A5B4D; --mybatis-bg:#E0F3EE;
+    --postgres:#C4491F; --postgres-ink:#8C3113; --postgres-bg:#FAE9E0;
+    --neutral:#5A667E;  --neutral-ink:#3B4557; --neutral-bg:#E9ECF2;
+
+    --danger:#B4231C; --danger-bg:#FBE9E7;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-underline-offset:3px;
+  }
+  ::selection{background:var(--spring);color:#fff}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(238,241,246,.82);
+    backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:960px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+  .brand{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase;font-weight:500;white-space:nowrap}
+  .brand b{color:var(--ink);font-weight:700}
+  .nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.02em;
+    color:var(--ink-soft);text-decoration:none;padding:6px 11px;border-radius:7px;white-space:nowrap;
+    transition:background .18s,color .18s;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--line-soft)}
+  .nav-links a.active{color:var(--spring);background:var(--spring-bg)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 46px}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--spring);font-weight:600;margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.04;letter-spacing:-.02em;margin-bottom:20px}
+  .hero h1 .stack{color:var(--ink-faint)}
+  .hero .lede{font-size:clamp(16px,2.2vw,19px);color:var(--ink-soft);max-width:640px}
+  .hero .lede b{color:var(--ink);font-weight:600}
+
+  /* ---------- signal path rail (signature) ---------- */
+  .rail{
+    margin-top:42px;padding:26px 22px;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .rail-track{display:flex;align-items:flex-start;min-width:660px}
+  .stg{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;text-align:center;position:relative}
+  .stg .dot{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+  .stg .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+  .stg .nm{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .conn{flex:0 0 auto;height:2px;width:34px;margin-top:7px;background:linear-gradient(90deg,var(--line),var(--ink-faint),var(--line));border-radius:2px}
+  .rail-foot{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+  .rail-foot span{display:inline-flex;align-items:center;gap:8px}
+  .arrow-key{font-family:var(--mono);font-weight:700;color:var(--spring)}
+  .arrow-key.up{color:var(--mybatis)}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+  .sec-idx{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.05em;color:var(--accent,var(--spring))}
+  .sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-.015em}
+  .sec-tag{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent,var(--spring));padding:4px 10px;border-radius:20px;font-weight:500;align-self:center}
+  .sec-lede{font-size:17px;color:var(--ink-soft);max-width:680px;margin-bottom:28px}
+  .sec-lede b{color:var(--ink);font-weight:600}
+
+  /* ---------- diagram frame ---------- */
+  .figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 20px 16px;margin:30px 0}
+  .figure svg{display:block;width:100%;height:auto}
+  .figcap{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);letter-spacing:.02em}
+  svg text{font-family:var(--sans)}
+  .b-title{font-weight:600;font-size:14px}
+  .b-sub{font-weight:400;font-size:12px}
+
+  /* ---------- content pieces ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:26px 0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,var(--spring));font-weight:600;margin-bottom:9px}
+  .card h4{font-size:16.5px;font-weight:600;margin-bottom:7px}
+  .card p{font-size:14.5px;color:var(--ink-soft)}
+  .card code{font-family:var(--mono);font-size:.9em;background:var(--line-soft);padding:1px 5px;border-radius:5px;color:var(--ink)}
+
+  .lead-in{font-size:16px;color:var(--ink);margin:22px 0 6px;font-weight:600}
+  ul.tight{list-style:none;margin:12px 0 6px}
+  ul.tight li{position:relative;padding:7px 0 7px 26px;font-size:15px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft)}
+  ul.tight li:last-child{border-bottom:none}
+  ul.tight li::before{content:"";position:absolute;left:6px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--accent,var(--spring))}
+  ul.tight li b{color:var(--ink);font-weight:600}
+  ul.tight li code,p code{font-family:var(--mono);font-size:.88em;background:var(--line-soft);padding:1px 5px;border-radius:5px;color:var(--ink)}
+
+  /* ---------- callouts ---------- */
+  .callout{border-radius:14px;padding:18px 20px;margin:26px 0;font-size:15px;border:1px solid var(--accent,var(--spring));background:var(--accent-bg,var(--spring-bg))}
+  .callout .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px;color:var(--accent-ink,var(--spring-ink))}
+  .callout p{color:var(--ink)}
+  .callout.danger{--accent:var(--danger);--accent-bg:var(--danger-bg);--accent-ink:var(--danger)}
+  .callout code{font-family:var(--mono);font-weight:500;background:rgba(255,255,255,.6);padding:1px 6px;border-radius:5px}
+
+  /* ---------- code blocks ---------- */
+  .code{background:#141C2B;border-radius:12px;margin:22px 0;overflow:hidden;border:1px solid #26324a}
+  .code-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #26324a;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:#8896b0}
+  .code-bar .fn{color:#c7d2e8}
+  .code pre{margin:0;padding:15px 16px;overflow-x:auto}
+  .code code{font-family:var(--mono);font-size:13px;line-height:1.7;color:#d6def0;white-space:pre}
+  .code .cm{color:#6f7d99}
+  .code .kw{color:#b79cf5}
+  .code .fnn{color:#68c6df}
+  .code .str{color:#8fd18a}
+  .code .an{color:#e6a86b}
+  .code .hl{color:#ff9d7a;font-weight:500}
+
+  /* ---------- timeline (sec 04) ---------- */
+  .steps{margin-top:28px;border-left:2px solid var(--line);padding-left:0}
+  .step{position:relative;padding:0 0 26px 34px}
+  .step:last-child{padding-bottom:4px}
+  .step::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--postgres)}
+  .step .num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--postgres);letter-spacing:.05em}
+  .step .dur{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-left:8px}
+  .step h4{font-size:17px;font-weight:600;margin:2px 0 4px}
+  .step p{font-size:14.5px;color:var(--ink-soft)}
+
+  /* ---------- footer ---------- */
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:13.5px}
+  footer .mono{font-family:var(--mono);letter-spacing:.03em}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+
+  @media (max-width:640px){
+    .hero{padding:52px 0 34px}
+    .brand .full{display:none}
+    section{padding:44px 0}
+    .sec-tag{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  @media print{
+    body{background:#fff}
+    .nav{display:none}
+    section,.figure,.card,.step,.callout,.code{break-inside:avoid}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="brand"><b>CTEL Kids</b> <span class="full">· ôn tập backend</span></span>
+    <div class="nav-links">
+      <a href="#map">00 Bản đồ</a>
+      <a href="#spring">01 Spring Boot</a>
+      <a href="#mybatis">02 MyBatis</a>
+      <a href="#postgres">03 PostgreSQL</a>
+      <a href="#plan">04 Buổi dạy</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow reveal">Java Spring Boot · MyBatis · PostgreSQL</div>
+  <h1 class="reveal">Vòng đời một request,<br><span class="stack">đi qua từng tầng backend.</span></h1>
+  <p class="lede reveal">Tài liệu hệ thống hóa cho buổi dạy. Nắm được <b>đường đi của một request</b> trước, rồi mọi khái niệm lẻ — annotation, mapper, index — đều có chỗ để treo vào.</p>
+
+  <div class="rail reveal">
+    <div class="rail-track">
+      <div class="stg" style="--c:var(--neutral)"><span class="dot"></span><span class="tag">Client</span><span class="nm">React</span></div>
+      <div class="conn"></div>
+      <div class="stg" style="--c:var(--spring)"><span class="dot"></span><span class="tag">Web</span><span class="nm">Controller</span></div>
+      <div class="conn"></div>
+      <div class="stg" style="--c:var(--spring)"><span class="dot"></span><span class="tag">Logic</span><span class="nm">Service</span></div>
+      <div class="conn"></div>
+      <div class="stg" style="--c:var(--mybatis)"><span class="dot"></span><span class="tag">Data</span><span class="nm">Mapper</span></div>
+      <div class="conn"></div>
+      <div class="stg" style="--c:var(--postgres)"><span class="dot"></span><span class="tag">DB</span><span class="nm">PostgreSQL</span></div>
+      <div class="conn"></div>
+      <div class="stg" style="--c:var(--neutral)"><span class="dot"></span><span class="tag">Out</span><span class="nm">Response</span></div>
+    </div>
+    <div class="rail-foot">
+      <span><span class="arrow-key">↓</span> đi xuống = <b style="color:var(--ink)">gọi hàm</b></span>
+      <span><span class="arrow-key up">↑</span> đi lên = <b style="color:var(--ink)">trả kết quả</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 00 MAP ============ -->
+<section id="map" class="wrap" style="--accent:var(--neutral)">
+  <div class="sec-head reveal">
+    <span class="sec-idx">00</span>
+    <h2>Bản đồ lớn</h2>
+    <span class="sec-tag">the big picture</span>
+  </div>
+  <p class="sec-lede reveal">Mở đầu buổi dạy bằng câu hỏi: <b>“một cú click ‘Tạo task’ trong TaskFlow đi qua những đâu?”</b> Không có phép màu — chỉ là hàm gọi hàm qua các tầng.</p>
+
+  <div class="figure reveal">
+    <svg viewBox="0 0 680 520" role="img" aria-label="Vòng đời một request qua Controller, Service, Mapper, PostgreSQL và trả response">
+      <defs><marker id="ar0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#818C9F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+      <g><rect x="190" y="40" width="300" height="52" rx="9" fill="var(--neutral-bg)" stroke="var(--neutral)" stroke-width="1"/>
+      <text class="b-title" x="340" y="60" text-anchor="middle" dominant-baseline="central" fill="var(--neutral-ink)">React client</text>
+      <text class="b-sub" x="340" y="78" text-anchor="middle" dominant-baseline="central" fill="var(--neutral)">Gửi HTTP request (JSON)</text></g>
+      <line x1="340" y1="92" x2="340" y2="116" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar0)"/>
+
+      <g><rect x="190" y="116" width="300" height="52" rx="9" fill="var(--spring-bg)" stroke="var(--spring)" stroke-width="1"/>
+      <text class="b-title" x="340" y="136" text-anchor="middle" dominant-baseline="central" fill="var(--spring-ink)">Controller</text>
+      <text class="b-sub" x="340" y="154" text-anchor="middle" dominant-baseline="central" fill="var(--spring)">@RestController · nhận &amp; validate</text></g>
+      <line x1="340" y1="168" x2="340" y2="192" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar0)"/>
+
+      <g><rect x="190" y="192" width="300" height="52" rx="9" fill="var(--spring-bg)" stroke="var(--spring)" stroke-width="1"/>
+      <text class="b-title" x="340" y="212" text-anchor="middle" dominant-baseline="central" fill="var(--spring-ink)">Service</text>
+      <text class="b-sub" x="340" y="230" text-anchor="middle" dominant-baseline="central" fill="var(--spring)">@Service · @Transactional · logic</text></g>
+      <line x1="340" y1="244" x2="340" y2="268" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar0)"/>
+
+      <g><rect x="190" y="268" width="300" height="52" rx="9" fill="var(--mybatis-bg)" stroke="var(--mybatis)" stroke-width="1"/>
+      <text class="b-title" x="340" y="288" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis-ink)">Mapper</text>
+      <text class="b-sub" x="340" y="306" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis)">@Mapper · MyBatis gọi SQL</text></g>
+      <line x1="340" y1="320" x2="340" y2="344" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar0)"/>
+
+      <g><rect x="190" y="344" width="300" height="52" rx="9" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width="1"/>
+      <text class="b-title" x="340" y="364" text-anchor="middle" dominant-baseline="central" fill="var(--postgres-ink)">PostgreSQL</text>
+      <text class="b-sub" x="340" y="382" text-anchor="middle" dominant-baseline="central" fill="var(--postgres)">Thực thi query, trả rows</text></g>
+      <line x1="340" y1="396" x2="340" y2="420" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar0)"/>
+
+      <g><rect x="190" y="420" width="300" height="52" rx="9" fill="var(--neutral-bg)" stroke="var(--neutral)" stroke-width="1"/>
+      <text class="b-title" x="340" y="440" text-anchor="middle" dominant-baseline="central" fill="var(--neutral-ink)">Response</text>
+      <text class="b-sub" x="340" y="458" text-anchor="middle" dominant-baseline="central" fill="var(--neutral)">Entity → DTO → JSON về client</text></g>
+    </svg>
+    <div class="figcap">Hình 00 — Một request đi thẳng xuống DB rồi trả ngược lên. Mỗi tầng một trách nhiệm.</div>
+  </div>
+</section>
+
+<!-- ============ 01 SPRING BOOT ============ -->
+<section id="spring" class="wrap" style="--accent:var(--spring);--accent-bg:var(--spring-bg);--accent-ink:var(--spring-ink)">
+  <div class="sec-head reveal">
+    <span class="sec-idx">01</span>
+    <h2>Java Spring Boot</h2>
+    <span class="sec-tag">framework</span>
+  </div>
+  <p class="sec-lede reveal"><b>Spring Boot = Spring Framework + auto-configuration + embedded server + convention over configuration.</b> Nó lo phần hạ tầng để dev tập trung viết business logic.</p>
+
+  <p class="lead-in reveal">Ba trụ cột phải dạy kỹ — đây là phần Kids hay hổng:</p>
+  <div class="grid reveal">
+    <div class="card">
+      <div class="k">Trụ cột 1</div>
+      <h4>IoC &amp; Dependency Injection</h4>
+      <p>Trái tim của Spring. Thay vì tự <code>new</code>, mình khai báo bean và để container tự tiêm vào. Ưu tiên <b>constructor injection</b>. Hiểu DI thì mới hiểu vì sao code Spring “tự chạy”.</p>
+    </div>
+    <div class="card">
+      <div class="k">Trụ cột 2</div>
+      <h4>Kiến trúc phân tầng</h4>
+      <p>Mỗi tầng một trách nhiệm: Controller → Service → Data Access. <b>DTO ở biên</b>, Entity/domain ở trong. Tách bạch để dễ test và bảo trì.</p>
+    </div>
+    <div class="card">
+      <div class="k">Trụ cột 3</div>
+      <h4>Vòng đời HTTP</h4>
+      <p><code>DispatcherServlet</code> route request tới đúng method. Dạy <code>@GetMapping</code>, <code>@RequestBody</code>, <code>@PathVariable</code> và trả <code>ResponseEntity</code> để kiểm soát status code.</p>
+    </div>
+  </div>
+
+  <div class="figure reveal">
+    <svg viewBox="0 0 680 430" role="img" aria-label="Kiến trúc phân tầng Spring Boot: Controller, Service, Data Access">
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#818C9F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+      <rect x="55" y="40" width="570" height="360" rx="20" fill="#F4F6FA" stroke="var(--neutral)" stroke-width="1"/>
+      <text class="b-title" x="80" y="66" dominant-baseline="central" fill="var(--neutral-ink)">Ứng dụng Spring Boot</text>
+      <text class="b-sub" x="600" y="66" text-anchor="end" dominant-baseline="central" fill="var(--neutral)" font-family="var(--mono)">@SpringBootApplication</text>
+
+      <g><rect x="90" y="92" width="500" height="76" rx="12" fill="var(--spring-bg)" stroke="var(--spring)" stroke-width="1"/>
+      <text class="b-title" x="340" y="118" text-anchor="middle" dominant-baseline="central" fill="var(--spring-ink)">Tầng Controller</text>
+      <text class="b-sub" x="340" y="140" text-anchor="middle" dominant-baseline="central" fill="var(--spring)">@RestController · nhận request, validate, trả DTO</text></g>
+      <line x1="340" y1="168" x2="340" y2="184" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar1)"/>
+
+      <g><rect x="90" y="184" width="500" height="76" rx="12" fill="var(--spring-bg)" stroke="var(--spring)" stroke-width="1"/>
+      <text class="b-title" x="340" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--spring-ink)">Tầng Service</text>
+      <text class="b-sub" x="340" y="232" text-anchor="middle" dominant-baseline="central" fill="var(--spring)">@Service · @Transactional · business logic</text></g>
+      <line x1="340" y1="260" x2="340" y2="276" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar1)"/>
+
+      <g><rect x="90" y="276" width="500" height="76" rx="12" fill="var(--mybatis-bg)" stroke="var(--mybatis)" stroke-width="1"/>
+      <text class="b-title" x="340" y="302" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis-ink)">Tầng Data Access (Mapper)</text>
+      <text class="b-sub" x="340" y="324" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis)">@Mapper · MyBatis · truy vấn PostgreSQL</text></g>
+    </svg>
+    <div class="figcap">Hình 01 — Tầng Data Access (xanh) là cầu nối sang MyBatis ở phần tiếp theo.</div>
+  </div>
+
+  <p class="lead-in reveal">Phần còn lại — dạy ở mức “biết để dùng”, chưa cần đào sâu buổi đầu:</p>
+  <ul class="tight reveal">
+    <li><b>Configuration:</b> <code>application.yml</code>, <code>@Value</code>, <code>@ConfigurationProperties</code>, và <b>profiles</b> (dev/staging/prod).</li>
+    <li><b>Validation:</b> Bean Validation (<code>@Valid</code>, <code>@NotNull</code>, <code>@Size</code>) — validate ngay ở Controller.</li>
+    <li><b>Exception handling:</b> <code>@RestControllerAdvice</code> + <code>@ExceptionHandler</code> gom lỗi về một chỗ, trả JSON lỗi nhất quán.</li>
+    <li><b>Transaction &amp; pool:</b> <code>@Transactional</code> (lưu ý checked vs unchecked exception rollback); HikariCP là connection pool mặc định.</li>
+    <li><b>Testing:</b> <code>@SpringBootTest</code>, <code>@WebMvcTest</code> + MockMvc, và Testcontainers cho Postgres thật.</li>
+  </ul>
+
+  <div class="callout reveal">
+    <div class="lab">Bài tập tủ</div>
+    <p>Viết trọn một luồng CRUD trong TaskFlow: <code>Entity → DTO → Mapper → Service → Controller</code>, rồi test bằng Postman.</p>
+  </div>
+</section>
+
+<!-- ============ 02 MYBATIS ============ -->
+<section id="mybatis" class="wrap" style="--accent:var(--mybatis);--accent-bg:var(--mybatis-bg);--accent-ink:var(--mybatis-ink)">
+  <div class="sec-head reveal">
+    <span class="sec-idx">02</span>
+    <h2>MyBatis</h2>
+    <span class="sec-tag">sql mapper</span>
+  </div>
+  <p class="sec-lede reveal">Chốt ngay từ đầu: <b>MyBatis là SQL Mapper, KHÔNG phải full ORM như JPA/Hibernate.</b> Mình tự viết SQL — MyBatis chỉ lo <b>bind tham số vào</b> và <b>map kết quả ra</b> Java object. Đổi lại: toàn quyền kiểm soát câu SQL.</p>
+
+  <div class="figure reveal">
+    <svg viewBox="0 0 680 460" role="img" aria-label="Luồng ánh xạ MyBatis từ Mapper interface tới Java object">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#818C9F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+      <g><rect x="180" y="40" width="320" height="56" rx="10" fill="var(--mybatis-bg)" stroke="var(--mybatis)" stroke-width="1"/>
+      <text class="b-title" x="340" y="60" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis-ink)">Mapper interface (@Mapper)</text>
+      <text class="b-sub" x="340" y="80" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis)" font-family="var(--mono)">userMapper.findById(1)</text></g>
+      <line x1="340" y1="96" x2="340" y2="120" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar2)"/>
+
+      <g><rect x="180" y="120" width="320" height="56" rx="10" fill="var(--mybatis-bg)" stroke="var(--mybatis)" stroke-width="1"/>
+      <text class="b-title" x="340" y="140" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis-ink)">XML mapper (namespace)</text>
+      <text class="b-sub" x="340" y="160" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis)">khớp &lt;select&gt; theo id method</text></g>
+      <line x1="340" y1="176" x2="340" y2="200" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar2)"/>
+
+      <g><rect x="180" y="200" width="320" height="56" rx="10" fill="var(--mybatis-bg)" stroke="var(--mybatis)" stroke-width="1"/>
+      <text class="b-title" x="340" y="220" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis-ink)">Bind tham số #{id}</text>
+      <text class="b-sub" x="340" y="240" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis)">PreparedStatement · chống SQL injection</text></g>
+      <line x1="340" y1="256" x2="340" y2="280" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar2)"/>
+
+      <g><rect x="180" y="280" width="320" height="56" rx="10" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width="1"/>
+      <text class="b-title" x="340" y="300" text-anchor="middle" dominant-baseline="central" fill="var(--postgres-ink)">PostgreSQL</text>
+      <text class="b-sub" x="340" y="320" text-anchor="middle" dominant-baseline="central" fill="var(--postgres)">chạy SQL, trả ResultSet</text></g>
+      <line x1="340" y1="336" x2="340" y2="360" stroke="#818C9F" stroke-width="1.5" marker-end="url(#ar2)"/>
+
+      <g><rect x="180" y="360" width="320" height="56" rx="10" fill="var(--mybatis-bg)" stroke="var(--mybatis)" stroke-width="1"/>
+      <text class="b-title" x="340" y="380" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis-ink)">resultMap → Java object</text>
+      <text class="b-sub" x="340" y="400" text-anchor="middle" dominant-baseline="central" fill="var(--mybatis)">map cột (snake_case) → thuộc tính</text></g>
+    </svg>
+    <div class="figcap">Hình 02 — MyBatis đứng giữa Java và SQL: bind vào, map ra.</div>
+  </div>
+
+  <div class="code reveal">
+    <div class="code-bar"><span class="fn">UserMapper.java</span> · interface</div>
+    <pre><code><span class="an">@Mapper</span>
+<span class="kw">public interface</span> UserMapper {
+    User <span class="fnn">findById</span>(<span class="an">@Param</span>(<span class="str">"id"</span>) Long id);
+}</code></pre>
+  </div>
+  <div class="code reveal">
+    <div class="code-bar"><span class="fn">UserMapper.xml</span> · #{} = an toàn</div>
+    <pre><code><span class="kw">&lt;select</span> id=<span class="str">"findById"</span> resultType=<span class="str">"User"</span><span class="kw">&gt;</span>
+    <span class="hl">SELECT</span> id, user_name, email
+    <span class="hl">FROM</span> users
+    <span class="hl">WHERE</span> id = #{id}
+<span class="kw">&lt;/select&gt;</span></code></pre>
+  </div>
+
+  <p class="lead-in reveal">Các khái niệm bắt buộc dạy:</p>
+  <ul class="tight reveal">
+    <li><b>Result mapping</b> — <code>resultType</code> cho ca đơn giản, <code>&lt;resultMap&gt;</code> cho ca phức tạp. Bật <code>map-underscore-to-camel-case</code> để tự khớp <code>user_name</code> ↔ <code>userName</code>.</li>
+    <li><b>Dynamic SQL</b> — <code>&lt;if&gt;</code>, <code>&lt;where&gt;</code>, <code>&lt;foreach&gt;</code>, <code>&lt;choose&gt;</code> để dựng query theo điều kiện (filter động trong TaskFlow).</li>
+    <li><b>Association &amp; collection</b> — <code>&lt;association&gt;</code> (1:1), <code>&lt;collection&gt;</code> (1:N). Cảnh báo <b>N+1 problem</b> kinh điển.</li>
+    <li><b>Tích hợp Spring</b> — <code>mybatis-spring-boot-starter</code>, <code>@MapperScan</code>, transaction dùng chung <code>@Transactional</code>.</li>
+  </ul>
+
+  <div class="callout danger reveal">
+    <div class="lab">⚠ Điểm nguy hiểm nhất — dạy thành phản xạ</div>
+    <p><code>#{}</code> = PreparedStatement, an toàn, dùng cho <b>giá trị</b>.<br>
+       <code>${}</code> = ghép chuỗi thẳng, <b>dính SQL injection</b> — chỉ dùng cho tên bảng/cột động và phải kiểm soát chặt.</p>
+  </div>
+</section>
+
+<!-- ============ 03 POSTGRES ============ -->
+<section id="postgres" class="wrap" style="--accent:var(--postgres);--accent-bg:var(--postgres-bg);--accent-ink:var(--postgres-ink)">
+  <div class="sec-head reveal">
+    <span class="sec-idx">03</span>
+    <h2>PostgreSQL</h2>
+    <span class="sec-tag">database</span>
+  </div>
+  <p class="sec-lede reveal">Mục tiêu cho Kids không phải thành DBA, mà là <b>biết mô hình hóa, query, đánh index, và hiểu transaction.</b></p>
+
+  <div class="grid reveal">
+    <div class="card">
+      <div class="k">Nền tảng</div>
+      <h4>Quan hệ</h4>
+      <p>table/row/column, primary key, foreign key, constraint (<code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>), chuẩn hóa 1NF–3NF ở mức trực giác.</p>
+    </div>
+    <div class="card">
+      <div class="k">Kiểu dữ liệu</div>
+      <h4>Data types</h4>
+      <p><code>bigint</code>, <code>numeric</code>, <code>text</code>, <code>boolean</code>, <b><code>timestamptz</code></b> (luôn có timezone), <code>uuid</code>, và <b><code>jsonb</code></b> — vũ khí đặc trưng của Postgres.</p>
+    </div>
+    <div class="card">
+      <div class="k">SQL cốt lõi</div>
+      <h4>Truy vấn</h4>
+      <p><code>SELECT/WHERE</code>, các loại <code>JOIN</code>, <code>GROUP BY</code> + hàm tổng hợp, <code>ORDER BY</code>, <code>LIMIT</code>, subquery và <b>CTE (<code>WITH</code>)</b>.</p>
+    </div>
+    <div class="card">
+      <div class="k">Đặc sản</div>
+      <h4>Postgres-only</h4>
+      <p><code>RETURNING</code>, <b>UPSERT</b> (<code>INSERT … ON CONFLICT</code>), <code>SERIAL</code>/<code>IDENTITY</code>.</p>
+    </div>
+    <div class="card">
+      <div class="k">Transaction</div>
+      <h4>ACID &amp; MVCC</h4>
+      <p><code>BEGIN/COMMIT/ROLLBACK</code>, isolation mặc định <code>READ COMMITTED</code>. Khái niệm MVCC: mỗi transaction thấy một “ảnh chụp” dữ liệu.</p>
+    </div>
+    <div class="card">
+      <div class="k">Vận hành</div>
+      <h4>Pool &amp; migration</h4>
+      <p>Connection pool (HikariCP / PgBouncer) và migration (Flyway / Liquibase) để version hóa schema.</p>
+    </div>
+  </div>
+
+  <p class="lead-in reveal">Khái niệm đáng đầu tư nhất về trực giác: <b>index</b> — vì sao query từ chậm thành nhanh.</p>
+  <div class="figure reveal">
+    <svg viewBox="0 0 680 310" role="img" aria-label="So sánh Sequential scan và Index scan trong PostgreSQL">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--postgres)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+      <text class="b-title" x="152" y="46" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">Không có index</text>
+      <text class="b-title" x="527" y="46" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">Có index (B-tree)</text>
+
+      <rect x="55" y="72"  width="195" height="24" rx="5" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width=".8"/>
+      <rect x="55" y="102" width="195" height="24" rx="5" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width=".8"/>
+      <rect x="55" y="132" width="195" height="24" rx="5" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width=".8"/>
+      <rect x="55" y="162" width="195" height="24" rx="5" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width=".8"/>
+      <rect x="55" y="192" width="195" height="24" rx="5" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width=".8"/>
+      <rect x="55" y="222" width="195" height="24" rx="5" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width=".8"/>
+      <line x1="42" y1="72" x2="42" y2="248" stroke="var(--postgres)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar3)"/>
+      <text class="b-sub" x="152" y="272" text-anchor="middle" dominant-baseline="central" fill="var(--postgres-ink)" font-family="var(--mono)">Quét tuần tự · O(n)</text>
+
+      <rect x="430" y="72"  width="195" height="24" rx="5" fill="var(--neutral-bg)" stroke="var(--neutral)" stroke-width=".6"/>
+      <rect x="430" y="102" width="195" height="24" rx="5" fill="var(--neutral-bg)" stroke="var(--neutral)" stroke-width=".6"/>
+      <rect x="430" y="132" width="195" height="24" rx="5" fill="var(--neutral-bg)" stroke="var(--neutral)" stroke-width=".6"/>
+      <rect x="430" y="162" width="195" height="24" rx="5" fill="var(--postgres-bg)" stroke="var(--postgres)" stroke-width="1.4"/>
+      <rect x="430" y="192" width="195" height="24" rx="5" fill="var(--neutral-bg)" stroke="var(--neutral)" stroke-width=".6"/>
+      <rect x="430" y="222" width="195" height="24" rx="5" fill="var(--neutral-bg)" stroke="var(--neutral)" stroke-width=".6"/>
+      <rect x="300" y="162" width="90" height="24" rx="5" fill="var(--postgres)" stroke="var(--postgres)" stroke-width="1"/>
+      <text class="b-sub" x="345" y="174" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="var(--mono)">Index</text>
+      <line x1="392" y1="174" x2="426" y2="174" stroke="var(--postgres)" stroke-width="1.5" marker-end="url(#ar3)"/>
+      <text class="b-sub" x="527" y="272" text-anchor="middle" dominant-baseline="central" fill="var(--postgres-ink)" font-family="var(--mono)">Nhảy thẳng tới dòng · O(log n)</text>
+    </svg>
+    <div class="figcap">Hình 03 — Index biến việc quét toàn bảng O(n) thành tra cứu O(log n).</div>
+  </div>
+
+  <div class="callout reveal">
+    <div class="lab">Moment “wow” — công cụ thực chiến</div>
+    <p>Dạy <code>EXPLAIN ANALYZE</code> để Kids <b>tự nhìn thấy</b> <code>Seq Scan</code> biến thành <code>Index Scan</code>. Đánh index cho cột hay dùng trong <code>WHERE</code>/<code>JOIN</code> — nhưng nhớ cái giá: ghi chậm hơn và tốn dung lượng.</p>
+  </div>
+</section>
+
+<!-- ============ 04 PLAN ============ -->
+<section id="plan" class="wrap" style="--accent:var(--postgres);--accent-bg:var(--postgres-bg);--accent-ink:var(--postgres-ink)">
+  <div class="sec-head reveal">
+    <span class="sec-idx">04</span>
+    <h2>Trình tự buổi dạy</h2>
+    <span class="sec-tag">90 phút</span>
+  </div>
+  <p class="sec-lede reveal">Một mạch dạy bám theo đúng các sơ đồ ở trên, quy chiếu mọi thứ về TaskFlow.</p>
+
+  <div class="steps reveal">
+    <div class="step">
+      <span class="num">01</span><span class="dur">10 phút</span>
+      <h4>Bản đồ lớn</h4>
+      <p>Sơ đồ vòng đời request. Hỏi: “một cú click ‘Tạo task’ đi qua những đâu?”</p>
+    </div>
+    <div class="step">
+      <span class="num">02</span><span class="dur">30 phút</span>
+      <h4>Spring Boot</h4>
+      <p>DI trước (điểm aha), rồi 3 tầng + annotation. Demo live một luồng CRUD nhỏ.</p>
+    </div>
+    <div class="step">
+      <span class="num">03</span><span class="dur">25 phút</span>
+      <h4>MyBatis</h4>
+      <p>Mapper ↔ XML, <code>#{}</code> vs <code>${}</code> (nhấn mạnh bảo mật), một ví dụ dynamic SQL.</p>
+    </div>
+    <div class="step">
+      <span class="num">04</span><span class="dur">20 phút</span>
+      <h4>PostgreSQL</h4>
+      <p>CRUD SQL, rồi <code>EXPLAIN ANALYZE</code>: seq scan vs index scan (moment wow).</p>
+    </div>
+    <div class="step">
+      <span class="num">05</span><span class="dur">5 phút</span>
+      <h4>Chốt lại</h4>
+      <p>Quay về bản đồ lớn — mỗi khái niệm vừa học “treo” vào tầng nào.</p>
+    </div>
+  </div>
+
+  <div class="callout reveal">
+    <div class="lab">Nguyên tắc xuyên suốt</div>
+    <p>Mọi thứ đều quy chiếu về <b>TaskFlow</b> để Kids thấy kiến thức có chỗ dùng ngay.</p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p class="mono">CTEL Kids · Fullstack Internship — ôn tập backend.</p>
+  <p style="margin-top:6px">Java Spring Boot · MyBatis · PostgreSQL — tài liệu hệ thống hóa dùng cho buổi dạy.</p>
+</footer>
+
+<script>
+(function(){
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // staggered reveal
+  var els = document.querySelectorAll('.reveal');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+
+    // hero rail chips stagger on load
+    var stg = document.querySelectorAll('.rail .stg, .rail .conn');
+    stg.forEach(function(s, i){
+      s.style.opacity = 0;
+      s.style.transform = 'translateY(8px)';
+      setTimeout(function(){
+        s.style.transition = 'opacity .45s ease, transform .45s ease';
+        s.style.opacity = 1; s.style.transform = 'none';
+      }, 260 + i*70);
+    });
+  }
+
+  // active nav via section observer
+  var links = {};
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var secObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        Object.values(links).forEach(function(l){ l.classList.remove('active'); });
+        var id = en.target.id;
+        if (links[id]) links[id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(function(s){ secObs.observe(s); });
+})();
+</script>
+</body>
+</html>
